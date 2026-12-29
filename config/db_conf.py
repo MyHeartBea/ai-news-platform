@@ -1,6 +1,12 @@
+import os
+
 from sqlalchemy.ext.asyncio import AsyncSession,async_sessionmaker,create_async_engine
 
-ASYNC_DATABASE_URL = "mysql+aiomysql://root:123456@localhost:3306/news_app?charset=utf8mb4"
+# 本地开发默认连本机 MySQL；容器里通过环境变量 DATABASE_URL 指向 mysql 服务
+ASYNC_DATABASE_URL = os.getenv(
+    "DATABASE_URL",
+    "mysql+aiomysql://root:123456@localhost:3306/news_app?charset=utf8mb4",
+)
 
 #创建异步引擎
 async_engine=create_async_engine(
