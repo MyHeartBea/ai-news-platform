@@ -13,3 +13,4 @@ greenlet==3.5.6
 PyJWT==2.15.1
 email-validator==2.4.0
 python-multipart==0.0.37
+chromadb==1.5.9
