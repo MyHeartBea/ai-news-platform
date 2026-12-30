@@ -1,5 +1,5 @@
 from datetime import datetime
-from sqlalchemy import UniqueConstraint, Integer, ForeignKey, Text, DateTime
+from sqlalchemy import UniqueConstraint, Integer, Text, DateTime
 from sqlalchemy.orm import Mapped,mapped_column
 from models.users import Base
 
@@ -11,7 +11,8 @@ class NewsChunk(Base):
         UniqueConstraint("news_id","chunk_index",name="uk_news_chunk"),
     )
     id:Mapped[int]=mapped_column(Integer,primary_key=True,autoincrement=True,comment="分块ID")
-    news_id:Mapped[int]=mapped_column(Integer,ForeignKey("news.id"),nullable=False,index=True,comment="所属新闻ID")
+    # news 表在另一个 Base 元数据里，这里用普通整数列，数据库层已有外键约束
+    news_id:Mapped[int]=mapped_column(Integer,nullable=False,index=True,comment="所属新闻ID")
     chunk_index:Mapped[int]=mapped_column(Integer,nullable=False,comment="第几块,从0开始")
     content:Mapped[str]=mapped_column(Text,nullable=False,comment="分块正文")
     char_count:Mapped[int]=mapped_column(Integer,nullable=False,comment="分块字数")
